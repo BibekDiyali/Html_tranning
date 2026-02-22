@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form</title>
+    
+    <style>
+        
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .form { border: 2px solid #ccc; padding: 20px; border-radius: 10px; width: 300px; }
+        input, select { width: 100%; margin: 10px 0; padding: 8px; box-sizing: border-box; }
+        
+        .login { background: green; color: white; border: none; padding: 10px; cursor: pointer; }
+        .clear { background: red; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="form">
+        <form id="myForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="contact" placeholder="Contact No (10 digits)" required>
+            <input type="email" id="email" placeholder="Email" required>
+            
+            <select id="province">
+                <option value="">Select Province</option>
+                <option value="Koshi">Koshi</option>
+                <option value="Madhesh">Madhesh</option>
+                <option value="Bagmati">Bagmati</option>
+                <option value="Gandaki">Gandaki</option>
+            </select>
+
+            <button type="submit" class="login">login</button>
+            <button type="button" class="clear" onclick="discardForm()">clear</button>
+        </form>
+    </div>
+
+    <script>
+        // Adding the logic
+        const form = document.getElementById('myForm');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            
+            const contactValue = document.getElementById('contact').value;
+            
+            // Length must be 10
+            if (contactValue.length !== 10) {
+                alert("Error: Contact number must be exactly 10 digits!");
+                return;
+            }
+
+            //  No special characters (Only numbers 0-9 allowed)
+            const numbersOnly = /^[0-9]+$/;
+            if (!numbersOnly.test(contactValue)) {
+                alert("Error: Contact number cannot contain letters or special characters!");
+                return;
+            }
+
+            alert("Form submitted successfully!");
+        });
+
+        // Function to clear the form
+        function discardForm() {
+            form.reset();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: rgb(86, 159, 168);
+    margin: 0;
+    padding: 20px;
+}
+
+
+h1 {
+    color: rgb(24, 1, 17);
+    font-size: 50px;
+    margin-top: 20px;
+}
+
+h2 {
+    color: rgb(241, 237, 144);
+}
+
+p {
+    color: rgb(24, 1, 17);
+}
+
+
+nav {
+    margin-bottom: 30px;
+}
+
+ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: rgb(24, 1, 17);
+}
+
+.home, .cal, .info , .form {
+    background-color: rgb(220, 203, 236);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+}
+
+.home:hover, .cal:hover, .info:hover, .form:hover {
+    background-color:  rgb(86, 159, 168);
+}
+
+/* Button & Counter Styles */
+button {
+    background-color: rgb(22, 164, 203);
+    color: rgb(24, 1, 17);
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.3s;
+}
+
+button:hover {
+    background-color: rgb(196, 181, 209);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+
